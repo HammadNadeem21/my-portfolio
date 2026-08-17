@@ -7,9 +7,9 @@ import Projects from "../components/Projects";
 import Experience from "../components/Experience";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import BackgroundGrid from "../components/BackgroundGrid";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { s } from "framer-motion/client";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("");
@@ -36,22 +36,13 @@ export default function Home() {
       {/* Animated Background */}
       <div className="gradient-mesh" />
       <div className="noise-overlay" />
-      <div className="grid-overlay" />
+      <BackgroundGrid />
 
       {/* Navigation */}
       <Navbar />
 
       {/* Scroll Indicator */}
-      <div style={{
-        position: "fixed",
-        right: "2rem",
-        top: "50%",
-        transform: "translateY(-50%)",
-        display: "flex",
-        flexDirection: "column",
-        gap: "1rem",
-        zIndex: 100,
-      }}>
+      <div className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 flex-col gap-3 z-50">
         {sections.map((sectionId) => (
           <a
             key={sectionId}

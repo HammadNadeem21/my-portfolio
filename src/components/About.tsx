@@ -1,26 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
+import AnimatedCard from "./AnimatedCard";
 
 const stats = [
-  { value: "3+", label: "Years Experience" },
-  { value: "25+", label: "Projects Completed" },
-  { value: "15+", label: "Happy Clients" },
-  { value: "10+", label: "Technologies" },
+  { value: "1+", label: "Years Building" },
+  { value: "9+", label: "Projects Shipped" },
+  { value: "4+", label: "Client Engagements" },
+  { value: "12+", label: "Technologies" },
 ];
 
 export default function About() {
   return (
-    <section id="about" style={{ paddingTop: "var(--section-gap)", paddingBottom: "var(--section-gap)" }}>
+    <section id="about" className="py-[var(--section-gap)]">
       <div className="section-container">
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "4rem",
-            alignItems: "center",
-          }}
-          className="about-grid"
+          className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
         >
           {/* Left – Text */}
           <motion.div
@@ -30,44 +25,29 @@ export default function About() {
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <p
-              style={{
-                fontSize: "0.85rem",
-                fontWeight: 600,
-                textTransform: "uppercase",
-                letterSpacing: "0.15em",
-                color: "var(--accent-color)",
-                marginBottom: "0.75rem",
-              }}
+              className="text-sm font-semibold uppercase tracking-[0.15em] text-[var(--accent-color)] mb-3"
             >
               About Me
             </p>
-            <h2 className="section-title" style={{ marginBottom: "1.5rem" }}>
-              Turning ideas into{" "}
-              <span className="gradient-text">digital reality</span>
+            <h2 className="section-title mb-6">
+              Still studying{" "}
+              <span className="gradient-text">Already shipping</span>
             </h2>
             <p
-              style={{
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                fontSize: "1.05rem",
-                marginBottom: "1.25rem",
-              }}
+              className="text-[var(--text-secondary)] leading-relaxed text-lg mb-5"
             >
-              I&apos;m a passionate full-stack developer based in Pakistan, specializing
-              in building exceptional digital experiences. With a strong foundation in
-              both frontend and backend technologies, I create applications that are
-              not only visually stunning but also performant and scalable.
+              I'm a full-stack developer based in Karachi, Pakistan, currently pursuing
+              a BS in Software Engineering while working as an independent software
+              consultant. I specialize in Next.js, TypeScript, and integrating AI — from
+              multi-tenant SaaS platforms with role-based access control to OpenAI-powered
+              tools like resume analyzers and AI-driven builders.
             </p>
             <p
-              style={{
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                fontSize: "1.05rem",
-              }}
+              className="text-[var(--text-secondary)] leading-relaxed text-lg"
             >
-              When I&apos;m not coding, you&apos;ll find me exploring new technologies,
-              contributing to open-source projects, or sharing knowledge with the
-              developer community.
+              Outside client work, I build independent products end-to-end — handling
+              everything from database architecture to deployment. Currently deepening
+              my focus on Agentic AI and autonomous workflows.
             </p>
           </motion.div>
 
@@ -77,60 +57,32 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "1.25rem",
-            }}
+            className="grid grid-cols-2 gap-5"
           >
             {stats.map((stat, i) => (
-              <motion.div
+              <AnimatedCard
                 key={stat.label}
-                className="glass-card"
-                style={{
-                  padding: "2rem 1.5rem",
-                  textAlign: "center",
-                }}
+                className="glass-card p-8 text-center"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
                 <div
-                  className="gradient-text"
-                  style={{
-                    fontSize: "2.5rem",
-                    fontWeight: 900,
-                    letterSpacing: "-0.03em",
-                    lineHeight: 1,
-                    marginBottom: "0.5rem",
-                  }}
+                  className="gradient-text text-5xl font-black tracking-tighter leading-none mb-2"
                 >
                   {stat.value}
                 </div>
                 <div
-                  style={{
-                    color: "var(--text-secondary)",
-                    fontSize: "0.85rem",
-                    fontWeight: 500,
-                  }}
+                  className="text-[var(--text-secondary)] text-sm font-medium"
                 >
                   {stat.label}
                 </div>
-              </motion.div>
+              </AnimatedCard>
             ))}
           </motion.div>
         </div>
       </div>
-
-      <style jsx global>{`
-        @media (max-width: 768px) {
-          .about-grid {
-            grid-template-columns: 1fr !important;
-            gap: 2.5rem !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

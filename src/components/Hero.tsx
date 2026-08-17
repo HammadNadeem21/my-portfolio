@@ -20,109 +20,54 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        position: "relative",
-        paddingTop: "6rem",
-        paddingBottom: "4rem",
-      }}
+      className="min-h-screen flex flex-col justify-center relative pt-28 pb-16"
     >
       <motion.div
-        className="section-container"
+        className="section-container flex flex-col-reverse lg:flex-row items-center text-center lg:text-left gap-10 lg:gap-16 justify-between mx-auto w-full max-w-300 px-4 sm:px-8"
         variants={container}
         initial="hidden"
         animate="show"
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          textAlign: "left",
-          gap: "4rem",
-          justifyContent: "space-between",
-          margin: "0 auto",
-          width: "100%",
-          maxWidth: "1200px", // Assuming this is your standard container width
-          padding: "0 2rem",
-        }}
       >
         {/* Text Content */}
-        <div style={{ flex: 1 }}>
+        <div className="flex-1 flex flex-col items-center lg:items-start">
           {/* Status Badge */}
           <motion.div
             variants={item}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              padding: "0.5rem 1.25rem",
-              borderRadius: "999px",
-              background: "rgba(124, 58, 237, 0.1)",
-              border: "1px solid rgba(124, 58, 237, 0.3)",
-              fontSize: "0.85rem",
-              color: "var(--accent-color)",
-              fontWeight: 500,
-              marginBottom: "1.5rem",
-            }}
+            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[rgba(124,58,237,0.1)] border border-[rgba(124,58,237,0.3)] text-xs sm:text-sm text-(--accent-color) font-medium mb-6"
           >
             <span className="status-dot" />
-            Available for work
+            Available for freelance projects
           </motion.div>
 
           {/* Heading */}
           <motion.div variants={item}>
             <h1
-              style={{
-                fontSize: "clamp(2.5rem, 8vw, 5rem)",
-                fontWeight: 900,
-                letterSpacing: "-0.04em",
-                lineHeight: 1.05,
-                margin: 0,
-              }}
+              className="text-[clamp(2.2rem,7vw,4.5rem)] font-black tracking-tighter leading-[1.05] m-0"
             >
               Hi, I&apos;m{" "}
               <span className="gradient-text">Hammad</span>
             </h1>
             <h2
-              style={{
-                fontSize: "clamp(1.2rem, 3vw, 1.75rem)",
-                fontWeight: 400,
-                color: "var(--text-secondary)",
-                marginTop: "0.75rem",
-                letterSpacing: "-0.01em",
-              }}
+              className="text-[clamp(1.1rem,2.8vw,1.65rem)] font-normal text-(--text-secondary) mt-3 tracking-tighter max-w-162.5"
             >
-              Full-Stack Developer &amp; UI/UX Enthusiast
+              Full-Stack Developer — Next.js, TypeScript & Agentic AI Workflows
             </h2>
           </motion.div>
 
           {/* Bio */}
           <motion.p
             variants={item}
-            style={{
-              fontSize: "1.1rem",
-              color: "var(--text-secondary)",
-              maxWidth: 580,
-              lineHeight: 1.7,
-              marginTop: "1.5rem",
-              marginBottom: "2rem",
-            }}
+            className="text-[1rem] sm:text-[1.1rem] text-(--text-secondary) max-w-145 leading-relaxed mt-5 mb-8"
           >
-            I craft beautiful, performant web experiences with modern technologies.
-            Passionate about clean code, pixel-perfect design, and meaningful
-            interactions.
+            I build production-grade web apps — from multi-tenant SaaS platforms
+            with role-based access control to AI-integrated tools using the OpenAI SDK.
+            Currently exploring Agentic AI and autonomous workflows.
           </motion.p>
 
           {/* CTAs */}
           <motion.div
             variants={item}
-            style={{
-              display: "flex",
-              gap: "1rem",
-              flexWrap: "wrap",
-            }}
+            className="flex gap-4 flex-wrap justify-center lg:justify-start w-full"
           >
             <motion.a
               href="#projects"
@@ -152,47 +97,27 @@ export default function Hero() {
         {/* Avatar with glow ring */}
         <motion.div
           variants={item}
-          style={{ position: "relative" }}
+          className="relative shrink-0"
         >
           <div
-            style={{
-              width: 300,
-              height: 300,
-              borderRadius: "50%",
-              padding: 3,
-              background: "var(--accent-gradient)",
-              position: "relative",
-            }}
+            className="w-50 h-50 sm:w-65 sm:h-65 lg:w-75 lg:h-75 rounded-full p-1 bg-(--accent-gradient) relative"
           >
             <div
-              style={{
-                width: "100%",
-                height: "100%",
-                borderRadius: "50%",
-                overflow: "hidden",
-                background: "var(--bg-primary)",
-              }}
+              className="w-full h-full rounded-full overflow-hidden bg-background"
             >
               <Image
-                src="/avatar.png"
+                src="/assets/me.jpeg"
                 alt="Hammad Nadeem"
                 width={300}
                 height={300}
-                style={{ objectFit: "cover", width: "100%", height: "100%" }}
+                className="object-cover w-full h-full"
                 priority
               />
             </div>
           </div>
           {/* Glow behind avatar */}
           <div
-            style={{
-              position: "absolute",
-              inset: -20,
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(124,58,237,0.2), transparent 70%)",
-              filter: "blur(30px)",
-              zIndex: -1,
-            }}
+            className="absolute -inset-5 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.2),transparent_70%)] blur-[30px] -z-1"
           />
         </motion.div>
       </motion.div>
@@ -202,7 +127,7 @@ export default function Hero() {
         variants={item}
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        style={{ marginTop: "2rem", display: "flex", justifyContent: "center" }}
+        className="mt-8 flex justify-center"
       >
         <svg
           width="24"
