@@ -7,7 +7,7 @@ const experiences = [
   {
     role: "Junior Developer (Cross-Stack)",
     company: "I Mark Place",
-    period: "Nov 2026 – Present",
+    period: "May 2026 – Present",
     description:
       "Hired as a cross-stack developer, expected to contribute across varying tech stacks based on project needs. Delivering client websites with custom styling, layout fixes, and third-party integrations across multiple platforms.",
     technologies: ["Cross-Stack", "Full-stack"],
