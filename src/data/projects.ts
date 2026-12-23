@@ -18,6 +18,15 @@ export const projects = [
         githubUrl: "https://github.com/HammadNadeem21/kick-resume",
     },
     {
+    title: "AURELIS GT - 3D Car Showroom",
+    description:
+        "An interactive 3D showroom for a concept electric grand tourer, featuring a real-time paint configurator, camera presets, and a custom studio lighting setup, optimized with Draco compression and off-screen render pausing.",
+    image: "/assets/projects/aurelis-gt.png",
+    tags: ["React", "Three.js", "React Three Fiber", "Vite"],
+    liveUrl: "https://aurelis-gt.vercel.app/",
+    githubUrl: "https://github.com/HammadNadeem21/AURELIS-3d-car-web",
+},
+    {
         title: "Air Comfort Heating & Air Conditioning",
         description:
             "A client website for an HVAC company, built with a custom nested-dropdown navigation, service pages, and animated testimonials.",
